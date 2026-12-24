@@ -31,6 +31,7 @@ jobs:
       axiom_rules_engine_ref: ${{ steps.pins.outputs.axiom_rules_engine_ref }}
       axiom_corpus_ref: ${{ steps.pins.outputs.axiom_corpus_ref }}
       rulespec_us_ref: ${{ steps.pins.outputs.rulespec_us_ref }}
+      encoder_verifier: ${{ steps.pins.outputs.encoder_verifier }}
     steps:
       - name: Checkout rules repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -70,8 +71,8 @@ jobs:
               "rulespec_us_ref": commit,
               "shared_workflow_ref": commit,
           }
-          # Read from the protected table by later shared workflows and encoders.
-          # The shared workflow pinned below has no input for them.
+          # The shared workflow and the held encoder read these from the protected
+          # table. Only encoder_verifier is also an input of the shared workflow.
           optional = {
               "encoder_verifier": (r"pinned|main", "pinned or main"),
               "encoder_verifier_hold": commit,
@@ -110,17 +111,21 @@ jobs:
 
           for key in required:
               print(f"{key}={toolchain[key]}")
+          # The shared workflow refuses an encoder-verifier input that differs from
+          # this key, so the file alone chooses the verifier.
+          print(f"encoder_verifier={toolchain.get('encoder_verifier', 'pinned')}")
           PY
 
   validate:
     needs: workflow-toolchain
-    uses: TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml@882c5f11545ec3343fc5ed170e01d65aa2c5bb3e
+    uses: TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml@bfb0b214c08dfa9cf5741db19daeab68549387be
     secrets: inherit
     with:
       axiom-encode-ref: ${{ needs.workflow-toolchain.outputs.axiom_encode_ref }}
       axiom-rules-engine-ref: ${{ needs.workflow-toolchain.outputs.axiom_rules_engine_ref }}
       axiom-corpus-ref: ${{ needs.workflow-toolchain.outputs.axiom_corpus_ref }}
       rulespec-us-ref: ${{ needs.workflow-toolchain.outputs.rulespec_us_ref }}
+      encoder-verifier: ${{ needs.workflow-toolchain.outputs.encoder_verifier }}
       validate-roots: auto
       run-generated-guard: true
       guard-programs-root: false
