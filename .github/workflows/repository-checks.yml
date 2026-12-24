@@ -19,11 +19,18 @@ permissions:
 
 jobs:
   workflow-toolchain:
+    # Reads the pins and hands them to `validate`. The checkout is the commit this
+    # workflow file comes from: main's own commit, or a pull request's merge commit.
+    # The shared validator then compares each ref with the table in the protected
+    # base (or, in a change of configuration files only, the proposed table).
     runs-on: ubuntu-latest
-    # Staged metadata; these values are not inputs to the validation call.
-    env:
-      AXIOM_ENCODE_VERSION: "0.2.2211"
-      AXIOM_COMPOSE_REF: b9606380e78733bf50d17a9c19043f63fcc8bd63
+    outputs:
+      axiom_encode_version: ${{ steps.pins.outputs.axiom_encode_version }}
+      axiom_encode_ref: ${{ steps.pins.outputs.axiom_encode_ref }}
+      axiom_compose_ref: ${{ steps.pins.outputs.axiom_compose_ref }}
+      axiom_rules_engine_ref: ${{ steps.pins.outputs.axiom_rules_engine_ref }}
+      axiom_corpus_ref: ${{ steps.pins.outputs.axiom_corpus_ref }}
+      rulespec_us_ref: ${{ steps.pins.outputs.rulespec_us_ref }}
     steps:
       - name: Checkout rules repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -35,55 +42,74 @@ jobs:
         with:
           python-version: "3.13"
 
+      # Python runs isolated (-I) in this job, so that no module in the checked-out
+      # tree can stand in for a library and choose the pins instead of the file.
       - name: Install workflow parser
-        run: python -m pip install PyYAML==6.0.3
+        run: python -I -m pip install PyYAML==6.0.3
 
-      - name: Check workflow toolchain mirror
+      - name: Read workflow toolchain
         id: pins
         shell: bash
         run: |
           set -euo pipefail
-          python - <<'PY'
+          python -I - <<'PY' >> "$GITHUB_OUTPUT"
           import re
           import tomllib
           from pathlib import Path
           import yaml
 
           path = Path(".axiom/workflow-toolchain.toml")
-          document = tomllib.loads(path.read_text())
-          if set(document) != {"workflow_toolchain"}:
-              raise SystemExit(f"{path}: expected only the workflow_toolchain table")
-          toolchain = document["workflow_toolchain"]
-          workflow = yaml.safe_load(Path(".github/workflows/repository-checks.yml").read_text())
-          validation = workflow["jobs"]["validate"]
-          metadata = workflow["jobs"]["workflow-toolchain"]["env"]
-          shared = re.fullmatch(
-              r"TheAxiomFoundation/\.github/\.github/workflows/validate-rulespec\.yml@([0-9a-f]{40})",
-              validation["uses"],
-          )
-          if shared is None:
-              raise SystemExit("workflow must pin the shared validation workflow to a full lowercase commit SHA")
-          expected = {
-              "axiom_encode_version": metadata["AXIOM_ENCODE_VERSION"],
-              "axiom_compose_ref": metadata["AXIOM_COMPOSE_REF"],
-              "shared_workflow_ref": shared[1],
+          workflow_path = Path(".github/workflows/repository-checks.yml")
+          commit = (r"[0-9a-f]{40}", "a full lowercase commit SHA")
+          required = {
+              "axiom_encode_version": (r"[0-9]+\.[0-9]+\.[0-9]+", "a version such as 0.2.1"),
+              "axiom_encode_ref": commit,
+              "axiom_compose_ref": commit,
+              "axiom_rules_engine_ref": commit,
+              "axiom_corpus_ref": commit,
+              "rulespec_us_ref": commit,
+              "shared_workflow_ref": commit,
           }
-          for key in (
-              "axiom_encode_ref",
-              "axiom_rules_engine_ref",
-              "axiom_corpus_ref",
-              "rulespec_us_ref",
-          ):
-              expected[key] = validation["with"][key.replace("_", "-")]
-          if not isinstance(toolchain, dict) or set(toolchain) != set(expected):
-              raise SystemExit(f"{path}: expected exactly {', '.join(sorted(expected))}")
-          for key, value in expected.items():
-              pattern = r"[0-9]+\.[0-9]+\.[0-9]+" if key == "axiom_encode_version" else r"[0-9a-f]{40}"
+          # Read from the protected table by later shared workflows and encoders.
+          # The shared workflow pinned below has no input for them.
+          optional = {
+              "encoder_verifier": (r"pinned|main", "pinned or main"),
+              "encoder_verifier_hold": commit,
+              "corpus_attestation_carry": (r"verified-carry", "verified-carry"),
+              "axiom_artifact_rules_engine_ref": commit,
+          }
+
+          def stop(message):
+              raise SystemExit(f"{path}: {message}")
+
+          try:
+              document = tomllib.loads(path.read_text(encoding="utf-8"))
+          except (OSError, ValueError) as error:
+              stop(f"cannot be read as TOML: {error}")
+          toolchain = document.get("workflow_toolchain")
+          if set(document) != {"workflow_toolchain"} or not isinstance(toolchain, dict):
+              stop(f"expected only the workflow_toolchain table, found {sorted(document)}")
+          if missing := sorted(set(required) - set(toolchain)):
+              stop(f"missing {', '.join(missing)}")
+          if unknown := sorted(set(toolchain) - set(required) - set(optional)):
+              stop(f"unknown {unknown}")
+          for key, value in toolchain.items():
+              pattern, meaning = (required | optional)[key]
               if not isinstance(value, str) or re.fullmatch(pattern, value) is None:
-                  raise SystemExit(f"workflow: {key} must be a literal string matching {pattern}")
-              if toolchain[key] != value:
-                  raise SystemExit(f"{path}: {key} must match literal workflow value {value}")
-          print("Workflow toolchain mirror matches repository-checks.yml.")
+                  stop(f"{key} must be {meaning}")
+          held = "encoder_verifier_hold" in toolchain
+          if held != (toolchain.get("encoder_verifier") == "main"):
+              stop('encoder_verifier = "main" and encoder_verifier_hold are only valid together')
+
+          # GitHub needs a literal commit in uses:, so that one stays checked.
+          workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
+          uses = workflow["jobs"]["validate"]["uses"]
+          validator = "TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml"
+          if uses != f"{validator}@{toolchain['shared_workflow_ref']}":
+              stop(f"shared_workflow_ref must equal the commit in the uses: line, {uses}")
+
+          for key in required:
+              print(f"{key}={toolchain[key]}")
           PY
 
   validate:
@@ -91,10 +117,10 @@ jobs:
     uses: TheAxiomFoundation/.github/.github/workflows/validate-rulespec.yml@882c5f11545ec3343fc5ed170e01d65aa2c5bb3e
     secrets: inherit
     with:
-      axiom-encode-ref: fa0da5e834214052cc8d9d381e25ff409dd1062f
-      axiom-rules-engine-ref: 05eac9d2f89dabe5c6673176260762cef3a58f47
-      axiom-corpus-ref: d33f943c403a02348a70cb34db55e41d4a56f9c3
-      rulespec-us-ref: 0f291b367bf7e15555f9973112278c5cbf221653
+      axiom-encode-ref: ${{ needs.workflow-toolchain.outputs.axiom_encode_ref }}
+      axiom-rules-engine-ref: ${{ needs.workflow-toolchain.outputs.axiom_rules_engine_ref }}
+      axiom-corpus-ref: ${{ needs.workflow-toolchain.outputs.axiom_corpus_ref }}
+      rulespec-us-ref: ${{ needs.workflow-toolchain.outputs.rulespec_us_ref }}
       validate-roots: auto
       run-generated-guard: true
       guard-programs-root: false
