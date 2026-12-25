@@ -1,0 +1,826 @@
+format: rulespec/v1
+module:
+  proof_validation:
+    required: true
+  source_verification:
+    corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+    source_sha256: 417daa6e9122f52878ffd5e636d3f164795a3a19b85d688ea971e08b746ec9e0
+  summary: 'by the deduction from the amount payable of the percentages specified
+    in column (C).
+
+    The figures in columns (B) and (D) are only for ease of reference and comprehension
+    of effect.'
+rules:
+- name: full_amount_payable_fraction
+  kind: parameter
+  dtype: Rate
+  source: uk/regulation/uksi/2022/365/article/3(1) and (3), amount payable before
+    deduction
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "1"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The liability to the duty charged on road fuel gas by section 8(1)
+            and (2) of the Oil Act (excise duty on road fuel gas) is adjusted in accordance
+            with Table B by the deduction from the amount payable of the percentages
+            specified in column (C).
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: biodiesel_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(b), Table A row (e), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable * (full_amount_payable_fraction - standard_fuel_duty_deduction_rate)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to the duty charged on biodiesel by section 6AA(1)
+            (excise duty on biodiesel) of the Oil Act;
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (e) | Biodiesel | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: bioblend_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(c), Table A row (f), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable * (full_amount_payable_fraction - standard_fuel_duty_deduction_rate)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to the duty charged on bioblend by section 6AB(1)
+            (excise duty on blends of biodiesel and heavy oils) of the Oil Act;
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (f) | Bioblend | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: bioethanol_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(d), Table A row (g), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable * (full_amount_payable_fraction - standard_fuel_duty_deduction_rate)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to the duty charged on bioethanol by section 6AD(1)
+            (excise duty on bioethanol) of the Oil Act;
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (g) | Bioethanol | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: bioethanol_blend_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(e), Table A row (h), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable * (full_amount_payable_fraction - standard_fuel_duty_deduction_rate)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to the duty charged on bioethanol blend by section
+            6AE(1) (excise duty on blends of bioethanol and hydrocarbon oil) of the
+            Oil Act;
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (h) | Bioethanol blend | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: aqua_methanol_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(f), Table A row (i), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable * (full_amount_payable_fraction - standard_fuel_duty_deduction_rate)
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to the duty charged on aqua methanol by section 6AG(1)
+            (excise duty on aqua methanol) of the Oil Act,
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (i) | Aqua methanol | 0.0790 | 8.63 | 0.0722 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_unadjusted_duty_per_litre_for_unleaded_petrol_heavy_oil_and_biofuels
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A rows (a), (c), and (e)–(h),
+    column (B)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.5795"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (a) | Unleaded petrol | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_adjusted_duty_per_litre_for_unleaded_petrol_heavy_oil_and_biofuels
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A rows (a), (c), and (e)–(h),
+    column (D)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.5295"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (a) | Unleaded petrol | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_unadjusted_other_light_oil_duty_per_litre
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A row (b), column (B)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.6767"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (b) | Light oil other than unleaded petrol or aviation gasoline
+            | 0.6767 | 7.39 | 0.6267 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_adjusted_other_light_oil_duty_per_litre
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A row (b), column (D)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.6267"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (b) | Light oil other than unleaded petrol or aviation gasoline
+            | 0.6767 | 7.39 | 0.6267 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_unadjusted_aviation_gasoline_duty_per_litre
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A row (d), column (B)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.3820"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (d) | Aviation gasoline | 0.3820 | 5.00 | 0.3629 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_adjusted_aviation_gasoline_duty_per_litre
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A row (d), column (D)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.3629"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (d) | Aviation gasoline | 0.3820 | 5.00 | 0.3629 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_unadjusted_aqua_methanol_duty_per_litre
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A row (i), column (B)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.0790"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (i) | Aqua methanol | 0.0790 | 8.63 | 0.0722 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_adjusted_aqua_methanol_duty_per_litre
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(2), Table A row (i), column (D)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.0722"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (i) | Aqua methanol | 0.0790 | 8.63 | 0.0722 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_unadjusted_natural_road_fuel_gas_duty_per_kilogram
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(4), Table B row (a), column (B)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.2470"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (a) | Natural road fuel gas | 0.2470 | 8.63 | 0.2257 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_adjusted_natural_road_fuel_gas_duty_per_kilogram
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(4), Table B row (a), column (D)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.2257"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (a) | Natural road fuel gas | 0.2470 | 8.63 | 0.2257 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_unadjusted_other_road_fuel_gas_duty_per_kilogram
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(4), Table B row (b), column (B)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.3161"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (b) | Road fuel gas other than natural road fuel gas | 0.3161
+            | 8.63 | 0.2888 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: reference_adjusted_other_road_fuel_gas_duty_per_kilogram
+  kind: parameter
+  dtype: Money
+  unit: GBP
+  source: uk/regulation/uksi/2022/365/article/3(4), Table B row (b), column (D)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.2888"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: amount
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (b) | Road fuel gas other than natural road fuel gas | 0.3161
+            | 8.63 | 0.2888 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: standard_fuel_duty_deduction_rate
+  kind: parameter
+  dtype: Rate
+  source: SI 2022/365, art. 3, Table A rows (a), (c), (e)–(i) and Table B rows (a)–(b),
+    column (C)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.0863"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: table_cell
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (a) | Unleaded petrol | 0.5795 | 8.63 | 0.5295 |'
+          table:
+            header: Table A
+            row: Unleaded petrol
+            column: Percentage deduction
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: other_light_oil_duty_deduction_rate
+  kind: parameter
+  dtype: Rate
+  source: SI 2022/365, art. 3, Table A row (b), column (C)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.0739"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: table_cell
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (b) | Light oil other than unleaded petrol or aviation gasoline
+            | 0.6767 | 7.39 | 0.6267 |'
+          table:
+            header: Table A
+            row: Light oil other than unleaded petrol or aviation gasoline
+            column: Percentage deduction
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: aviation_gasoline_duty_deduction_rate
+  kind: parameter
+  dtype: Rate
+  source: SI 2022/365, art. 3, Table A row (d), column (C)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: "0.0500"
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: table_cell
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (d) | Aviation gasoline | 0.3820 | 5.00 | 0.3629 |'
+          table:
+            header: Table A
+            row: Aviation gasoline
+            column: Percentage deduction
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: unleaded_petrol_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1), Table A row (a), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable - amount_payable * standard_fuel_duty_deduction_rate
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The following are adjusted in accordance with Table A—
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to hydrocarbon oil duty in respect of the products
+            listed in rows (a) to (d) of column (A);
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The figures in columns (B) and (D) are only for ease of reference
+            and comprehension of effect.
+      - path: versions[0].effective_from
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/164/article/3
+          excerpt: continues in force until the end of 31st December 2026
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/1
+          excerpt: Article 2 comes into force on 1st January 2027.
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: other_light_oil_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(a), Table A row (b), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable - amount_payable * other_light_oil_duty_deduction_rate
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to hydrocarbon oil duty in respect of the products
+            listed in rows (a) to (d) of column (A);
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: heavy_oil_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(a), Table A row (c), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable - amount_payable * standard_fuel_duty_deduction_rate
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (c) | Heavy oil | 0.5795 | 8.63 | 0.5295 |'
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: aviation_gasoline_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(1)(a), Table A row (d), and (2)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable - amount_payable * aviation_gasoline_duty_deduction_rate
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: by the deduction from the amount payable of the percentages specified
+            in column (C).
+      - path: versions[0].formula
+        kind: condition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: the liability to hydrocarbon oil duty in respect of the products
+            listed in rows (a) to (d) of column (A);
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: natural_road_fuel_gas_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(3), Table B row (a), and (4)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable - amount_payable * standard_fuel_duty_deduction_rate
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The liability to the duty charged on road fuel gas by section 8(1)
+            and (2) of the Oil Act (excise duty on road fuel gas) is adjusted in accordance
+            with Table B by the deduction from the amount payable of the percentages
+            specified in column (C).
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (a) | Natural road fuel gas | 0.2470 | 8.63 | 0.2257 |'
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The figures in columns (B) and (D) are only for ease of reference
+            and comprehension of effect.
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+- name: other_road_fuel_gas_adjusted_duty
+  kind: derived
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day
+  source: uk/regulation/uksi/2022/365/article/3(3), Table B row (b), and (4)
+  versions:
+  - effective_from: '2026-09-27'
+    effective_to: '2027-06-30'
+    formula: amount_payable - amount_payable * standard_fuel_duty_deduction_rate
+  metadata:
+    proof:
+      atoms:
+      - path: versions[0].formula
+        kind: formula
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The liability to the duty charged on road fuel gas by section 8(1)
+            and (2) of the Oil Act (excise duty on road fuel gas) is adjusted in accordance
+            with Table B by the deduction from the amount payable of the percentages
+            specified in column (C).
+      - path: versions[0].formula
+        kind: parameter
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: '| (b) | Road fuel gas other than natural road fuel gas | 0.3161
+            | 8.63 | 0.2888 |'
+      - path: versions[0].formula
+        kind: definition
+        source:
+          corpus_citation_path: uk/regulation/uksi/2022/365/article/3
+          excerpt: The figures in columns (B) and (D) are only for ease of reference
+            and comprehension of effect.
+      - path: versions[0].effective_to
+        kind: effective_period
+        source:
+          corpus_citation_path: uk/regulation/uksi/2026/1299/article/2
+          excerpt: The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.)
+            Order 2022 continues in force until the end of 30th June 2027
+inputs:
+- name: amount_payable
+  entity: Payment
+  dtype: Money
+  unit: GBP
+  period: Day

@@ -1,0 +1,246 @@
+- name: Biodiesel
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-01-01'
+    end: '2027-01-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 20
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 1
+  output:
+    uk:regulations/uksi/2022/365/3#biodiesel_adjusted_duty:
+    - 18.274
+    - 0.9137
+- name: Bioblend
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-02-28'
+    end: '2027-02-28'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 30
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 1
+  output:
+    uk:regulations/uksi/2022/365/3#bioblend_adjusted_duty:
+    - 27.411
+    - 0.9137
+- name: Bioethanol
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-03-01'
+    end: '2027-03-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 40
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 1
+  output:
+    uk:regulations/uksi/2022/365/3#bioethanol_adjusted_duty:
+    - 36.548
+    - 0.9137
+- name: Bioethanol blend
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-06-30'
+    end: '2027-06-30'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 60
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 1
+  output:
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_adjusted_duty:
+    - 54.822
+    - 0.9137
+- name: Aqua methanol
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-06-30'
+    end: '2027-06-30'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 70
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 1
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 0.079
+  output:
+    uk:regulations/uksi/2022/365/3#aqua_methanol_adjusted_duty:
+    - 63.959
+    - 0.9137
+    - 0.0721823
+- name: Unrounded unleaded petrol duty at the reference base
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-01-01'
+    end: '2027-01-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 0.5795
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 0.52948915
+- name: Unrounded natural road fuel gas duty at the reference base
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-06-30'
+    end: '2027-06-30'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 0.247
+  output:
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_adjusted_duty:
+    - 0.2256839
+- name: Unleaded petrol at the release snapshot
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-09-27'
+    end: '2026-09-27'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 9.365425
+- name: Unleaded petrol on the last day of the earlier continuation
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-12-31'
+    end: '2026-12-31'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 9.365425
+- name: Unleaded petrol when the later continuation starts
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-01-01'
+    end: '2027-01-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 9.365425
+- name: Unleaded petrol on the last day of February
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-02-28'
+    end: '2027-02-28'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 9.365425
+- name: Unleaded petrol on the first day of March
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-03-01'
+    end: '2027-03-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 9.365425
+- name: Unleaded petrol on the last day of the Order
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-06-30'
+    end: '2027-06-30'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_adjusted_duty:
+    - 9.365425
+- name: Light oil other than unleaded petrol or aviation gasoline
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-01-01'
+    end: '2027-01-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#other_light_oil_adjusted_duty:
+    - 9.492525
+- name: Heavy oil
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-02-28'
+    end: '2027-02-28'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 50
+  output:
+    uk:regulations/uksi/2022/365/3#heavy_oil_adjusted_duty:
+    - 45.685
+- name: Aviation gasoline
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-02-28'
+    end: '2027-02-28'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 10.25
+  output:
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_adjusted_duty:
+    - 9.7375
+- name: Natural road fuel gas
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-01-01'
+    end: '2027-01-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 80
+  output:
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_adjusted_duty:
+    - 73.096
+- name: Road fuel gas other than natural road fuel gas
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-06-30'
+    end: '2027-06-30'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable: 90
+  output:
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_adjusted_duty:
+    - 82.233
