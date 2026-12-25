@@ -1,0 +1,211 @@
+- name: Unleaded petrol deduction retains precision beyond the printed reference
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-02-28'
+    end: '2027-02-28'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 0.5795
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 0.52948915
+- name: All product deductions on the first supported day
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-09-27'
+    end: '2026-09-27'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 100
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#other_light_oil_amount_payable_after_adjustment:
+    - 92.61
+    uk:regulations/uksi/2022/365/3#heavy_oil_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_amount_payable_after_adjustment:
+    - 95.0
+    uk:regulations/uksi/2022/365/3#biodiesel_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#bioblend_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#bioethanol_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#aqua_methanol_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_amount_payable_after_adjustment:
+    - 91.37
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_amount_payable_after_adjustment:
+    - 91.37
+- name: Last day of the earlier continuation
+  period:
+    period_kind: custom
+    name: day
+    start: '2026-12-31'
+    end: '2026-12-31'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 12.34
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_light_oil_amount_payable_after_adjustment:
+    - 11.428074
+    uk:regulations/uksi/2022/365/3#heavy_oil_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_amount_payable_after_adjustment:
+    - 11.723
+    uk:regulations/uksi/2022/365/3#biodiesel_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioblend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aqua_methanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+- name: First day of the later continuation
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-01-01'
+    end: '2027-01-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 12.34
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_light_oil_amount_payable_after_adjustment:
+    - 11.428074
+    uk:regulations/uksi/2022/365/3#heavy_oil_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_amount_payable_after_adjustment:
+    - 11.723
+    uk:regulations/uksi/2022/365/3#biodiesel_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioblend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aqua_methanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+- name: Deductions on the last day of February
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-02-28'
+    end: '2027-02-28'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 12.34
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_light_oil_amount_payable_after_adjustment:
+    - 11.428074
+    uk:regulations/uksi/2022/365/3#heavy_oil_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_amount_payable_after_adjustment:
+    - 11.723
+    uk:regulations/uksi/2022/365/3#biodiesel_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioblend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aqua_methanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+- name: Deductions on the first day of March
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-03-01'
+    end: '2027-03-01'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 12.34
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_light_oil_amount_payable_after_adjustment:
+    - 11.428074
+    uk:regulations/uksi/2022/365/3#heavy_oil_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_amount_payable_after_adjustment:
+    - 11.723
+    uk:regulations/uksi/2022/365/3#biodiesel_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioblend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aqua_methanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+- name: Deductions apply through the final day of the Order
+  period:
+    period_kind: custom
+    name: day
+    start: '2027-06-30'
+    end: '2027-06-30'
+  input: {}
+  tables:
+    Payment:
+    - uk:regulations/uksi/2022/365/3#input.amount_payable_before_adjustment: 12.34
+  output:
+    uk:regulations/uksi/2022/365/3#unleaded_petrol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_light_oil_amount_payable_after_adjustment:
+    - 11.428074
+    uk:regulations/uksi/2022/365/3#heavy_oil_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aviation_gasoline_amount_payable_after_adjustment:
+    - 11.723
+    uk:regulations/uksi/2022/365/3#biodiesel_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioblend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#bioethanol_blend_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#aqua_methanol_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#natural_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
+    uk:regulations/uksi/2022/365/3#other_road_fuel_gas_amount_payable_after_adjustment:
+    - 11.275058
