@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 import tomllib
 
 import pytest
+import test_workflow_toolchain as validation
 import yaml
 
 try:
@@ -208,17 +209,13 @@ def _run_pins_step(tmp_path, toolchain_text):
 
 
 def test_bulk_workflow_pins_match_the_validate_job(tmp_path):
-    """bulk-encode.yml resolves the refs repository-checks.yml passes to the validate job."""
-    checks = yaml.load(
-        (ROOT / ".github/workflows/repository-checks.yml").read_text(), Loader=yaml.BaseLoader
-    )
-    validate = checks["jobs"]["validate"]["with"]
+    """Both workflows resolve the same refs from the toolchain file."""
+    toolchain_text = (ROOT / ".axiom/workflow-toolchain.toml").read_text()
+    validate = validation.validation_inputs(tmp_path / "checks", toolchain_text)
     assert {k for k in validate if k.endswith("-ref")} == {
         input_key for _, input_key in REF_INPUTS.values()
     }
-    result, env_file = _run_pins_step(
-        tmp_path, (ROOT / ".axiom/workflow-toolchain.toml").read_text()
-    )
+    result, env_file = _run_pins_step(tmp_path / "bulk", toolchain_text)
     assert result.returncode == 0, result.stderr
     assert _outputs(env_file) == {
         env_key: validate[input_key] for env_key, (_, input_key) in REF_INPUTS.items()
